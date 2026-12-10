@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>폰 타자 연습</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <!-- 1.0.2 (2026-12-01): 컴퓨터에서 앞 글자가 다음 칸에 미리 들어가 있던 문제 수정 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
@@ -733,6 +737,10 @@ if(!IMEFIX){
     if(h<full*0.78){shrunk=true;if(isIn(document.activeElement))on()}else if(shrunk){shrunk=false;off()}});
 }
 }
+</script>
+<script>
+// 서비스 워커 등록 (인터넷이 끊겨도 앱이 열리게)
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
